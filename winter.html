@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026년 겨울방학 시간표</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: one day at a time on a vertical time axis, 도진 and 도하 side by side; week strip on top, weekly summary below. */
+:root{
+  --bg:#F2F5F8; --surface:#FFFFFF; --line:#D9E1E9; --line-2:#EAEFF4;
+  --ink:#17212B; --ink-2:#4B5A69; --ink-3:#8795A3;
+  --dj:#1F5FBF; --dh:#7B3FC4; --hol:#C4313B; --hol-bg:#FDE9EA;
+  --care:#A34A00; --care-bg:#FFF1DE; --care-line:#F0B877;
+  --english-bg:#E2ECFF; --english-fg:#1C4DA3;
+  --kinder-bg:#DCF2E5; --kinder-fg:#1B6B41;
+  --math-bg:#ECE5FF; --math-fg:#5631A3;
+  --tkd-bg:#FFE3E0; --tkd-fg:#A82E28;
+  --piano-bg:#FCE4F0; --piano-fg:#9C235B;
+  --swim-bg:#DBF3F9; --swim-fg:#0A6A84;
+  --noon-bg:#FFEFD3; --noon-fg:#875200;
+  --lang-bg:#E5E8FF; --lang-fg:#3C43AB;
+  --school-bg:#E7ECF1; --school-fg:#43546A;
+  --font-display:'Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --font-body:'IBM Plex Sans KR',-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E141B; --surface:#161F29; --line:#283443; --line-2:#1E2834;
+  --ink:#E5ECF3; --ink-2:#A2B0BE; --ink-3:#6C7B8A;
+  --dj:#6FA2F0; --dh:#B68BF0; --hol:#F27F86; --hol-bg:#3A1A1E;
+  --care:#F6B36A; --care-bg:#33230F; --care-line:#7A5226;
+  --english-bg:#1B2B47; --english-fg:#A3C2FF;
+  --kinder-bg:#14331F; --kinder-fg:#86D9A6;
+  --math-bg:#2A2147; --math-fg:#C6ADFF;
+  --tkd-bg:#3D1D1B; --tkd-fg:#FFA39C;
+  --piano-bg:#3B1A2B; --piano-fg:#FFA2CC;
+  --swim-bg:#11313B; --swim-fg:#85DBEF;
+  --noon-bg:#3A2B10; --noon-fg:#F4C66E;
+  --lang-bg:#22254B; --lang-fg:#AEB3FF;
+  --school-bg:#222C38; --school-fg:#B0BECC;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0E141B; --surface:#161F29; --line:#283443; --line-2:#1E2834;
+  --ink:#E5ECF3; --ink-2:#A2B0BE; --ink-3:#6C7B8A;
+  --dj:#6FA2F0; --dh:#B68BF0; --hol:#F27F86; --hol-bg:#3A1A1E;
+  --care:#F6B36A; --care-bg:#33230F; --care-line:#7A5226;
+  --english-bg:#1B2B47; --english-fg:#A3C2FF;
+  --kinder-bg:#14331F; --kinder-fg:#86D9A6;
+  --math-bg:#2A2147; --math-fg:#C6ADFF;
+  --tkd-bg:#3D1D1B; --tkd-fg:#FFA39C;
+  --piano-bg:#3B1A2B; --piano-fg:#FFA2CC;
+  --swim-bg:#11313B; --swim-fg:#85DBEF;
+  --noon-bg:#3A2B10; --noon-fg:#F4C66E;
+  --lang-bg:#22254B; --lang-fg:#AEB3FF;
+  --school-bg:#222C38; --school-fg:#B0BECC;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.45;padding:0 16px;padding-block:20px 48px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;min-width:0;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--dj);outline-offset:2px}
+
+/* Header */
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--ink-3)}
+h1{font-family:var(--font-display);font-weight:400;font-size:30px;line-height:1.15;margin:2px 0 6px;text-wrap:balance}
+h1 .dj{color:var(--dj)} h1 .dh{color:var(--dh)}
+.period{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
+.period b{font-weight:700}
+.period .dj{color:var(--dj)} .period .dh{color:var(--dh)}
+.tools{display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:0;max-width:100%}
+.pages{display:flex;flex-wrap:wrap;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px;font-size:12px}
+.pages a{padding:5px 11px;border-radius:999px;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.pages a[aria-current]{background:var(--ink);color:var(--bg);font-weight:700}
+.theme{background:none;border:0;font-size:12px;color:var(--ink-3);cursor:pointer;padding:2px 4px;text-decoration:underline;text-underline-offset:3px}
+
+/* Week strip */
+.week{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;display:flex;flex-direction:column;gap:8px}
+.week-nav{display:flex;align-items:center;justify-content:space-between}
+.week-nav .lbl{font-weight:700;font-size:15px}
+.week-nav .lbl span{font-weight:400;color:var(--ink-3);font-size:13px;margin-left:6px;font-variant-numeric:tabular-nums}
+.arrow{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:18px;line-height:1;display:grid;place-items:center}
+.arrow:disabled{opacity:.35;cursor:default}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.dbtn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 0 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative}
+.dbtn .wd{font-size:12px;color:var(--ink-3);font-weight:500}
+.dbtn .dt{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.dbtn.sat .wd{color:var(--dj)}
+.dbtn.hol .wd,.dbtn.hol .dt{color:var(--hol)}
+.dbtn.today::after{content:'오늘';position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;background:var(--dj);color:var(--surface);padding:0 6px;border-radius:999px}
+.dbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink)}
+.dbtn[aria-pressed="true"] .wd,.dbtn[aria-pressed="true"] .dt{color:var(--bg)}
+
+/* Day panel */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.panel-hd{padding:14px 16px 12px;border-bottom:1px solid var(--line-2);display:flex;flex-direction:column;gap:8px}
+.panel-hd h2{font-family:var(--font-display);font-weight:400;font-size:22px;margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-family:var(--font-body);font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--line-2);color:var(--ink-2)}
+.tag.hol{background:var(--hol-bg);color:var(--hol)}
+.offs{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;color:var(--ink-2)}
+.offs .o{border:1px dashed var(--line);border-radius:6px;padding:1px 7px}
+.offs .o s{text-decoration-color:var(--ink-3)}
+
+.tl{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1fr);position:relative}
+.tl-hd{display:contents}
+.tl-hd div{padding:10px 6px 8px;font-size:13px;font-weight:700;text-align:center;border-bottom:1px solid var(--line-2);height:41px}
+.tl-hd .dj{color:var(--dj)} .tl-hd .dh{color:var(--dh)}
+.axis,.col{position:relative}
+.col+.col{border-left:1px solid var(--line-2)}
+.hr{position:absolute;left:40px;right:0;border-top:1px solid var(--line-2)}
+.hl{position:absolute;left:0;width:36px;text-align:right;font-size:11px;color:var(--ink-3);transform:translateY(-50%);font-variant-numeric:tabular-nums}
+
+.blk{position:absolute;left:5px;right:5px;z-index:1;border-radius:8px;padding:5px 8px;overflow:hidden;background:var(--x-bg);color:var(--x-fg);display:flex;flex-direction:column}
+.blk .n{font-weight:700;font-size:13.5px;line-height:1.25;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.blk .t{font-size:12px;font-variant-numeric:tabular-nums;opacity:.85}
+.blk .k{font-size:11.5px;opacity:.75}
+.blk.short{flex-direction:row;align-items:center;gap:6px;padding-block:2px}
+.blk.short .n{flex-wrap:nowrap}
+.chk{font-size:10.5px;font-weight:700;border:1px dashed currentColor;border-radius:4px;padding:0 4px;opacity:.85}
+.holiday .blk{opacity:.5}
+
+.gap{position:absolute;left:12px;right:6px;z-index:1;border-left:2px dotted var(--line);padding:0 0 0 8px;display:flex;flex-direction:column;justify-content:center;gap:1px;font-size:12px;color:var(--ink-2);overflow:hidden}
+.gap .ln{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gap .dur{font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.mv{color:var(--ink)}
+.mv.unk{color:var(--ink-3)}
+.mv::before{content:'→ ';color:var(--ink-3)}
+.mv.home::before{content:'⌂ '}
+.empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink-3);font-size:13px}
+
+.c-english{--x-bg:var(--english-bg);--x-fg:var(--english-fg)}
+.c-kinder{--x-bg:var(--kinder-bg);--x-fg:var(--kinder-fg)}
+.c-math{--x-bg:var(--math-bg);--x-fg:var(--math-fg)}
+.c-tkd{--x-bg:var(--tkd-bg);--x-fg:var(--tkd-fg)}
+.c-piano{--x-bg:var(--piano-bg);--x-fg:var(--piano-fg)}
+.c-swim{--x-bg:var(--swim-bg);--x-fg:var(--swim-fg)}
+.c-noon{--x-bg:var(--noon-bg);--x-fg:var(--noon-fg)}
+.c-lang{--x-bg:var(--lang-bg);--x-fg:var(--lang-fg)}
+.c-school{--x-bg:var(--school-bg);--x-fg:var(--school-fg)}
+
+/* 학원 방학·휴강 */
+.ghost{position:absolute;left:5px;right:5px;z-index:2;border-radius:8px;border:1.5px dashed var(--x-fg);background:var(--surface);color:var(--x-fg);padding:5px 8px;display:flex;align-items:flex-start;justify-content:space-between;gap:6px;overflow:hidden}
+.ghost .n{font-weight:700;font-size:13px;text-decoration:line-through;opacity:.6}
+.ghost .t{font-size:11.5px;font-variant-numeric:tabular-nums;opacity:.6;display:block;text-decoration:none;font-weight:400}
+.ghost .why{font-size:11.5px;font-weight:700;background:var(--hol-bg);color:var(--hol);border-radius:999px;padding:1px 8px;flex-shrink:0}
+.offs .o b{color:var(--hol);font-weight:700}
+.sum-row .offk{white-space:nowrap;color:var(--ink-3)}
+.sum-row .offk s{text-decoration-color:var(--ink-3)}
+.sum-row .offk em{font-style:normal;color:var(--hol);font-weight:700;margin-left:3px;font-size:11.5px}
+.breaks{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.brk{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;padding:9px 14px;border-top:1px solid var(--line-2);font-size:13.5px}
+.brk:first-child{border-top:0}
+.brk b{font-size:12px} .brk b.dj{color:var(--dj)} .brk b.dh{color:var(--dh)}
+.brk .when{color:var(--ink-2);font-variant-numeric:tabular-nums;text-align:right}
+.brk .why{color:var(--hol);font-weight:700;font-size:12px;margin-left:4px}
+
+/* 돌봄 필요 */
+.notes{background:var(--care-bg);border:1px solid var(--care-line);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.notes-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.notes-hd b{font-size:15px;color:var(--care)}
+.notes-hd span{font-size:12.5px;color:var(--ink-2)}
+.note{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;background:var(--surface);border:1px solid var(--care-line);border-radius:10px;padding:9px 12px;text-align:left;cursor:pointer;width:100%}
+.note .when{font-weight:700;font-variant-numeric:tabular-nums}
+.note .cnt{font-size:12.5px;font-weight:700;color:var(--care);font-variant-numeric:tabular-nums}
+.note .who{grid-column:1/-1;font-size:12.5px;color:var(--ink-2)}
+.note .who b.dj{color:var(--dj)} .note .who b.dh{color:var(--dh)}
+.notes-ft{font-size:12px;color:var(--ink-2)}
+.alert{font-size:13px;font-weight:700;color:var(--care);background:var(--care-bg);border:1px solid var(--care-line);border-radius:8px;padding:6px 10px}
+.alert span{font-weight:500;color:var(--ink-2)}
+.care{position:absolute;left:5px;right:5px;z-index:1;border-radius:8px;border:1.5px dashed var(--care-line);background:repeating-linear-gradient(135deg,var(--care-bg) 0 8px,transparent 8px 14px);color:var(--care);padding:6px 8px;display:flex;flex-direction:column;gap:1px;overflow:hidden}
+.care .n{font-weight:700;font-size:13px}
+.care .t{font-size:12px;font-variant-numeric:tabular-nums}
+.care .k{font-size:11.5px;color:var(--ink-2)}
+.care .mv{margin-top:auto;font-size:12px}
+.dbtn.need::before{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--care)}
+.dbtn{padding-bottom:10px}
+.sum-row .need{display:block;font-size:10.5px;font-weight:700;color:var(--care)}
+
+/* Week summary */
+h3{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--ink-3);margin:8px 0 0}
+.sum{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.sum-head{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1fr);gap:10px;padding:9px 14px 7px;font-size:12px;font-weight:700;border-bottom:1px solid var(--line-2)}
+.sum-head .dj{color:var(--dj)} .sum-head .dh{color:var(--dh)}
+.sum-row{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1fr);gap:10px;padding:9px 14px;border:0;border-top:1px solid var(--line-2);width:100%;text-align:left;background:none;cursor:pointer;font-size:13px;align-items:baseline}
+.sum-head+.sum-row{border-top:0}
+.sum-row:hover,.sum-row[aria-current="true"]{background:var(--line-2)}
+.sum-row .d{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum-row .d.hol{color:var(--hol)}
+.sum-row .k{color:var(--ink-2);min-width:0;display:flex;flex-wrap:wrap;gap:2px 8px}
+.sum-row .k i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:4px;background:var(--x-fg);vertical-align:1px}
+.sum-row .none{color:var(--ink-3)}
+
+/* To check */
+.todo{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;display:flex;flex-direction:column;gap:7px;font-size:13.5px}
+.todo div{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:baseline}
+.todo b{font-size:12px}
+.todo .dj{color:var(--dj)} .todo .dh{color:var(--dh)} .todo .hol{color:var(--hol)}
+.todo span{color:var(--ink-2)}
+
+/* ── 돌봄 달력 ── */
+/* Summary */
+.cv .summary{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.cv .counts{display:flex;gap:8px 22px;flex-wrap:wrap;align-items:baseline}
+.cv .count{display:flex;align-items:baseline;gap:6px}
+.cv .count .num{font-family:var(--font-display);font-size:30px;line-height:1;color:var(--care);font-variant-numeric:tabular-nums}
+.cv .count .lbl{font-size:13px;color:var(--ink-2)}
+.cv .count .lbl b.dj{color:var(--dj)}.cv .count .lbl b.dh{color:var(--dh)}
+.cv .ranges{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line-2);padding-top:10px}
+.cv .range{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:baseline;font-size:14px}
+.cv .range .when{font-weight:700;font-variant-numeric:tabular-nums}
+.cv .range .who{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.cv .pill{font-size:11.5px;font-weight:700;color:var(--surface);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.cv .pill.dj{background:var(--dj)}.cv .pill.dh{background:var(--dh)}
+.cv .range .why{grid-column:1/-1;font-size:12.5px;color:var(--ink-3);margin-top:-4px}
+
+/* Legend */
+.cv .legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);align-items:center}
+.cv .legend .sw{display:inline-block;width:16px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px;border:1px solid var(--line)}
+
+/* Calendar */
+.cv .month{display:flex;flex-direction:column;gap:8px}
+.cv .month h2{font-family:var(--font-display);font-weight:400;font-size:24px;margin:8px 0 0;display:flex;align-items:baseline;gap:10px}
+.cv .month h2 span{font-family:var(--font-body);font-size:13px;color:var(--ink-3)}
+.cv .cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.cv .wd{font-size:12px;font-weight:700;color:var(--ink-3);text-align:center;padding-bottom:2px}
+.cv .cell{min-height:86px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 7px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.cv .cell .dt{display:flex;align-items:baseline;justify-content:space-between;gap:4px}
+.cv .cell .dt b{font-size:15px;font-variant-numeric:tabular-nums}
+.cv .cell .dt small{font-size:10.5px;font-weight:700;color:var(--hol);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv .kl{font-size:11px;line-height:1.35;color:var(--ink-2);overflow-wrap:anywhere}
+.cv .kl b{display:block;font-size:10.5px}
+.cv .kl.dj b{color:var(--dj)}.cv .kl.dh b{color:var(--dh)}
+.cv .kl s{color:var(--ink-3)}
+.cv .kl i{font-style:normal;color:var(--ink-3)}
+.cv .cell.hol .kl{opacity:.6}
+.cv .need-k+.need-k{margin-top:-1px}
+.cv .cell.out{background:transparent;border-style:dashed;opacity:.45}
+.cv .cell.hol .dt b{color:var(--hol)}
+.cv .cell.need{background:var(--care-bg);border-color:var(--care-line)}
+.cv .need-k{border-radius:6px;padding:2px 6px;color:var(--surface);font-size:11.5px;font-weight:700;line-height:1.25;display:flex;flex-direction:column}
+.cv .need-k.dj{background:var(--dj)}.cv .need-k.dh{background:var(--dh)}
+.cv .need-k span{font-weight:500;font-size:10.5px;opacity:.9;font-variant-numeric:tabular-nums}
+.cv .today-ring{box-shadow:0 0 0 2px var(--ink)}
+
+
+/* Tabs */
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.tabs button{border:0;background:none;border-radius:9px;padding:9px 0;font-size:15px;font-weight:700;color:var(--ink-2);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.tabs button .n{font-size:12px;font-weight:700;color:var(--care);margin-left:6px}
+.tabs button[aria-selected="true"] .n{color:var(--care-line)}
+.view{display:flex;flex-direction:column;gap:16px}
+.cv .cell{cursor:pointer}
+.cv .cell.out{cursor:default}
+.cv .cell:not(.out):hover{border-color:var(--ink-3)}
+.cv .lede{font-size:13.5px;color:var(--ink-2);margin:0}
+
+@media (max-width:480px){
+  .cv .cal{gap:3px}
+  .cv .cell{min-height:78px;padding:5px}
+  .cv .kl{font-size:10.5px}
+  .cv .need-k{padding:2px 4px;font-size:11px}
+  h1{font-size:26px}
+  .tools{align-items:flex-start}
+  .days{gap:4px}
+  .dbtn .dt{font-size:15px}
+  .sum-row,.sum-head{grid-template-columns:52px minmax(0,1fr) minmax(0,1fr);gap:8px;padding-left:10px;padding-right:10px}
+}
+@media (prefers-reduced-motion:no-preference){.dbtn,.arrow,.sum-row{transition:background .12s,border-color .12s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <div class="eyebrow">2026년 겨울방학</div>
+      <h1><span class="dj">도진</span> · <span class="dh">도하</span> 시간표</h1>
+      <div class="period">
+        <span><b class="dj">도진</b> 1/6 ~ 2/28</span>
+        <span><b class="dh">도하</b> 1/1 ~ 2/28</span>
+      </div>
+    </div>
+    <div class="tools">
+      <nav class="pages" aria-label="다른 시간표">
+        <a href="index.html">여름방학</a>
+        <a href="semester2.html">2학기</a>
+        <a href="winter.html" aria-current="page">겨울방학</a>
+      </nav>
+      <button class="theme" id="theme" type="button">다크 모드</button>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tab-tt" aria-selected="true" aria-controls="ttView">시간표</button>
+    <button type="button" role="tab" id="tab-cv" aria-selected="false" aria-controls="calView">돌봄 달력<span class="n" id="careN"></span></button>
+  </div>
+
+  <div class="view" id="ttView" role="tabpanel">
+  <section class="week" aria-label="날짜 선택">
+    <div class="week-nav">
+      <button class="arrow" id="prev" type="button" aria-label="이전 주">‹</button>
+      <div class="lbl" id="wlabel"></div>
+      <button class="arrow" id="next" type="button" aria-label="다음 주">›</button>
+    </div>
+    <div class="days" id="days"></div>
+  </section>
+
+  <section class="panel" id="panel" aria-live="polite"></section>
+
+  <h3>이번 주 한눈에</h3>
+  <section class="sum" id="sum"></section>
+
+  <h3>학원 방학 · 휴강</h3>
+  <section class="breaks">
+    <div class="brk"><b class="dj">도진</b><span>태권도<span class="why">방학</span></span><span class="when">1/6 ~ 1/8</span></div>
+    <div class="brk"><b class="dh">도하</b><span>태권도<span class="why">방학</span></span><span class="when">12/31 ~ 1/5</span></div>
+    <div class="brk"><b class="dh">도하</b><span>필즈<span class="why">방학</span></span><span class="when">12/28 ~ 1/1 · 2/8 ~ 2/12</span></div>
+    <div class="brk"><b class="dh">도하</b><span>에이프릴<span class="why">휴강</span></span><span class="when">1/1 · 1/8 · 1/9(토)</span></div>
+  </section>
+
+  <h3>확인할 것</h3>
+  <section class="todo">
+    <div><b class="dj">도진</b><span>눈높이: 방학 중 시간 조정 필요</span></div>
+    <div><b class="dj">도진</b><span>피아노: 1/6부터 월·수 16:50 ~ 17:40, 시간 조정 필요</span></div>
+    <div><b class="dh">도하</b><span>태권도: 1/6부터 시간 미정</span></div>
+    <div><b>이동</b><span>회색 "방법 미정" 칸의 셔틀·픽업 시간 입력 필요</span></div>
+    <div><b class="hol">휴일</b><span>1/1 신정, 2/8 ~ 2/9 설 연휴: 학원 휴원 여부 확인</span></div>
+  </section>
+  </div>
+
+  <div class="view cv" id="calView" role="tabpanel" hidden>
+    <p class="lede">학교·영어 특강·킨더바움 같은 낮 일정이 없어서 부모님 도움이나 연차가 필요한 평일이에요. 시간은 첫 일정 전까지, 줄 그은 건 방학·휴강이에요. 날짜를 누르면 그날 시간표로 이동해요.</p>
+  <section class="summary" id="summary"></section>
+
+  <div class="legend">
+    <span><i class="sw" style="background:var(--care-bg);border-color:var(--care-line)"></i>돌봄 필요한 날</span>
+    <span><span class="pill dj">도진</span> <span class="pill dh">도하</span> 돌봄 필요한 아이</span>
+    <span><i class="sw" style="background:var(--surface)"></i>낮 일정 있음</span>
+    <span style="color:var(--hol);font-weight:700">빨간 날짜</span><span style="margin-left:-12px">공휴일</span>
+    <span>주말 제외</span>
+  </div>
+
+  <div id="months"></div>
+  </div>
+
+</div>
+
+<script src="winter-data.js"></script>
+<script>
+(function(){
+  var W = window.WINTER;
+  var WD = W.WD, D = W.D, addDays = W.addDays, between = W.between, md = W.md, same = W.same, mins = W.mins, dur = W.dur, esc = W.esc, HOLIDAYS = W.HOLIDAYS, MOVE = W.MOVE, plan = W.plan, ev = W.ev, off = W.off, dojin = W.dojin, doha = W.doha;
+  // ── 날짜 목록: 12/28 주 ~ 2/22 주, 월~금 ──
+  var weeks = [];
+  for (var mon = D(12, 28); mon <= D(2, 22); mon = addDays(mon, 7)) {
+    var wk = []; for (var i = 0; i < 5; i++) wk.push(addDays(mon, i));
+    weeks.push(wk);
+  }
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var wi = weeks.length - 1, di = 4;
+  outer: for (var a = 0; a < weeks.length; a++) for (var b = 0; b < 5; b++) {
+    if (weeks[a][b] >= today) { wi = a; di = b; break outer; }
+  }
+
+  function weekLabel(mon){
+    if (mon.getMonth() === 11) return '12월 마지막 주';
+    return (mon.getMonth() + 1) + '월 ' + Math.ceil(mon.getDate() / 7) + '주';
+  }
+
+  // ── 오전 돌봄 필요: 공휴일이 아닌 평일, 09:00부터 첫 일정까지 2시간 이상 비는 날 ──
+  var CARE_FROM = 9 * 60, CARE_MIN = 120;
+  function careGap(list, x){
+    if (HOLIDAYS[md(x)]) return null;
+    var starts = list.filter(function(e){ return !e.off; }).map(function(e){ return mins(e.s); });
+    var ghosts = list.filter(function(e){ return e.off && e.s; }).map(function(e){ return mins(e.s); });
+    var first = starts.length ? Math.min.apply(null, starts) : ghosts.length ? Math.min.apply(null, ghosts) : 18 * 60;
+    return first - CARE_FROM >= CARE_MIN ? { s: CARE_FROM, e: first, none: !starts.length } : null;
+  }
+  function careOf(x){ return { dj: careGap(dojin(x), x), dh: careGap(doha(x), x) }; }
+  function hm(m){ var h = Math.floor(m / 60), r = m % 60; return (h < 10 ? '0' : '') + h + ':' + (r < 10 ? '0' : '') + r; }
+
+  // ── 하루 타임라인 ──
+  var PPM = 1.2; // 1분당 px
+  function moveLine(go, name){
+    if (go === '등교') return '';
+    if (go === '집 수업') return '<div class="ln mv home">집에서 수업</div>';
+    if (go === '킨더바움에서 바로') return '<div class="ln mv">킨더바움에서 바로 이동</div>';
+    if (go) return '<div class="ln mv">' + esc(go) + '</div>';
+    return '<div class="ln mv unk">' + esc(name) + ' 가는 길 · 방법 미정</div>';
+  }
+  function careBlock(c, t0, move){
+    var y = (c.s - t0) * PPM + 2, hh = (c.e - c.s) * PPM - 6;
+    return '<div class="care" style="top:' + y + 'px;height:' + hh + 'px">' +
+      '<div class="n">' + (c.none ? '하루 종일 돌봄 필요' : '오전 돌봄 필요') + '</div>' +
+      '<div class="t">' + hm(c.s) + ' ~ ' + (c.none ? '' : hm(c.e)) + ' · ' + (c.none ? '일정 없음' : dur(c.e - c.s)) + '</div>' +
+      '<div class="k">부모님 도움 · 연차</div>' + (move || '') + '</div>';
+  }
+  function ghostBlocks(list, t0){
+    return list.filter(function(e){ return e.off && e.s; }).map(function(o){
+      var y = (mins(o.s) - t0) * PPM, hh = (mins(o.e) - mins(o.s)) * PPM - 2;
+      return '<div class="ghost c-' + o.cls + '" style="top:' + y + 'px;height:' + hh + 'px">' +
+        '<div><div class="n">' + esc(o.name) + '</div><span class="t">' + o.s + ' ~ ' + o.e + '</span></div>' +
+        '<span class="why">' + o.why + '</span></div>';
+    }).join('');
+  }
+  function column(list, t0, care){
+    var evs = list.filter(function(e){ return !e.off; }).sort(function(a, b){ return mins(a.s) - mins(b.s); });
+    var ghosts = ghostBlocks(list, t0);
+    if (!evs.length) return (care ? careBlock(care, t0) : ghosts ? '' : '<div class="empty">일정 없음</div>') + ghosts;
+    var h = ghosts;
+    function region(top, bottom, inner){
+      var y = (top - t0) * PPM, hh = (bottom - top) * PPM;
+      if (hh < 14 || !inner) return '';
+      return '<div class="gap" style="top:' + (y + 2) + 'px;height:' + (hh - 4) + 'px">' + inner + '</div>';
+    }
+    evs.forEach(function(e, i){
+      var s = mins(e.s), en = mins(e.e);
+      var prevEnd = i === 0 ? t0 : mins(evs[i - 1].e);
+      var gapLen = s - prevEnd, px = gapLen * PPM, inner = '';
+      if (i > 0 && gapLen >= 10 && px >= 46) {
+        var p = plan(prevEnd, s);
+        inner += '<div class="ln"><span class="dur">' + dur(gapLen) + '</span>' + (p ? ' · ' + p : '') + '</div>';
+      }
+      if (i === 0 && care) { h += careBlock(care, t0, moveLine(e.go, e.name)); }
+      else {
+        if (px >= 22) inner += moveLine(e.go, e.name);
+        h += region(prevEnd, s, inner);
+      }
+      var y = (s - t0) * PPM, bh = (en - s) * PPM - 2, short = bh < 44;
+      var chk = e.check ? '<span class="chk">' + esc(e.check) + '</span>' : '';
+      h += '<div class="blk c-' + e.cls + (short ? ' short' : '') + '" style="top:' + y + 'px;height:' + bh + 'px">' +
+        '<div class="n">' + esc(e.name) + (short ? '' : chk) + '</div>' +
+        '<div class="t">' + e.s + ' ~ ' + e.e + '</div>' +
+        (!short && e.note ? '<div class="k">' + esc(e.note) + '</div>' : '') + '</div>';
+      if (i === evs.length - 1 && e.back !== '집 수업') {
+        var back = e.back ? '<div class="ln mv">' + esc(e.back) + '</div>' : '<div class="ln mv unk">' + e.e + ' 귀가 · 픽업 미정</div>';
+        h += region(en, en + 40, back);
+      }
+    });
+    return h;
+  }
+
+  function dayPanel(x){
+    var dj = dojin(x), dh = doha(x), hol = HOLIDAYS[md(x)];
+    var all = dj.concat(dh).filter(function(e){ return e.s; });
+    var t0 = 9 * 60, t1 = 18 * 60;
+    if (all.length) {
+      t0 = Math.floor((Math.min.apply(null, all.map(function(e){ return mins(e.s); })) - 30) / 60) * 60;
+      t1 = Math.ceil((Math.max.apply(null, all.map(function(e){ return mins(e.e); })) + 40) / 60) * 60;
+    }
+    var care = careOf(x);
+    if (care.dj || care.dh) t0 = Math.min(t0, CARE_FROM);
+    var H = (t1 - t0) * PPM;
+    var alert = '';
+    if (care.dj || care.dh) {
+      var parts = [];
+      if (care.dj) parts.push('도진 ' + hm(care.dj.s) + ' ~ ' + (care.dj.none ? '종일' : hm(care.dj.e)));
+      if (care.dh) parts.push('도하 ' + hm(care.dh.s) + ' ~ ' + (care.dh.none ? '종일' : hm(care.dh.e)));
+      alert = '<div class="alert">오전 돌봄 필요 <span>' + parts.join(' · ') + ' · 부모님 도움이나 연차</span></div>';
+    }
+
+    var tags = '';
+    if (hol) tags += '<span class="tag hol">' + hol + ' · 학원 휴원 확인</span>';
+    if (x < D(1, 6) && x.getDay() !== 6 && !hol) tags += '<span class="tag">도진 방학 전</span>';
+    if (x < D(1, 1) && x.getDay() !== 6) tags += '<span class="tag">도하 방학 전</span>';
+    var offs = dj.filter(function(e){ return e.off; }).map(function(o){ return '<span class="o">도진 <s>' + o.name + '</s> <b>' + o.why + '</b>' + (o.s ? '' : ' · 시간 미정') + '</span>'; })
+      .concat(dh.filter(function(e){ return e.off; }).map(function(o){ return '<span class="o">도하 <s>' + o.name + '</s> <b>' + o.why + '</b>' + (o.s ? '' : ' · 시간 미정') + '</span>'; }));
+
+    var hours = '', labels = '';
+    for (var m = t0; m <= t1; m += 60) {
+      var y = (m - t0) * PPM;
+      hours += '<div class="hr" style="top:' + y + 'px"></div>';
+      if (m > t0 && m < t1) labels += '<div class="hl" style="top:' + y + 'px">' + (m / 60) + '시</div>';
+    }
+
+    return '<div class="panel-hd"><h2>' + (x.getMonth() + 1) + '월 ' + x.getDate() + '일 ' + WD[x.getDay()] + '요일' + tags + '</h2>' +
+      alert + (offs.length ? '<div class="offs">' + offs.join('') + '</div>' : '') + '</div>' +
+      '<div class="tl' + (hol ? ' holiday' : '') + '">' +
+        '<div class="tl-hd"><div></div><div class="dj">도진</div><div class="dh">도하</div></div>' +
+        '<div class="axis" style="height:' + H + 'px">' + labels + '</div>' +
+        '<div class="col" style="height:' + H + 'px">' + column(dj, t0, care.dj) + '</div>' +
+        '<div class="col" style="height:' + H + 'px">' + column(dh, t0, care.dh) + '</div>' +
+        '<div style="position:absolute;top:41px;left:0;right:0;height:' + H + 'px;pointer-events:none">' + hours + '</div>' +
+      '</div>';
+  }
+
+  function summary(wk){
+    function names(list){
+      var evs = list.filter(function(e){ return !e.off && e.name !== '학교'; });
+      var offs = list.filter(function(e){ return e.off; }).map(function(o){
+        return '<span class="offk"><s>' + esc(o.name) + '</s><em>' + o.why + '</em></span>';
+      }).join('');
+      if (!evs.length) return '<span class="none">' + (list.some(function(e){ return e.name === '학교'; }) ? '학교' : '없음') + '</span>' + offs;
+      return evs.map(function(e){
+        return '<span class="c-' + e.cls + '" style="white-space:nowrap"><i></i>' + esc(e.name) + '</span>';
+      }).join('') + offs;
+    }
+    var h = '<div class="sum-head"><span></span><span class="dj">도진</span><span class="dh">도하</span></div>';
+    wk.forEach(function(x, i){
+      var hol = HOLIDAYS[md(x)];
+      h += '<button type="button" class="sum-row" data-i="' + i + '"' + (i === di ? ' aria-current="true"' : '') + '>' +
+        '<span class="d' + (hol ? ' hol' : '') + '">' + WD[x.getDay()] + ' ' + md(x) +
+          (function(c){ return c.dj || c.dh ? '<span class="need">돌봄 필요</span>' : ''; })(careOf(x)) + '</span>' +
+        '<span class="k">' + names(dojin(x)) + '</span><span class="k">' + names(doha(x)) + '</span></button>';
+    });
+    return h;
+  }
+
+  function render(){
+    var wk = weeks[wi];
+    document.getElementById('wlabel').innerHTML = weekLabel(wk[0]) + '<span>' + md(wk[0]) + ' ~ ' + md(wk[4]) + '</span>';
+    document.getElementById('prev').disabled = wi === 0;
+    document.getElementById('next').disabled = wi === weeks.length - 1;
+    document.getElementById('days').innerHTML = wk.map(function(x, i){
+      var c = 'dbtn' + (x.getDay() === 6 ? ' sat' : '') + (HOLIDAYS[md(x)] ? ' hol' : '') + (same(x, today) ? ' today' : '');
+      var cc = careOf(x); if (cc.dj || cc.dh) c += ' need';
+      return '<button type="button" class="' + c + '" data-i="' + i + '" aria-pressed="' + (i === di) + '">' +
+        '<span class="wd">' + WD[x.getDay()] + '</span><span class="dt">' + x.getDate() + '</span></button>';
+    }).join('');
+    document.getElementById('panel').innerHTML = dayPanel(wk[di]);
+    document.getElementById('sum').innerHTML = summary(wk);
+  }
+  document.getElementById('prev').onclick = function(){ if (wi > 0) { wi--; render(); } };
+  document.getElementById('next').onclick = function(){ if (wi < weeks.length - 1) { wi++; render(); } };
+  function pick(ev){ var b = ev.target.closest('[data-i]'); if (b) { di = +b.getAttribute('data-i'); render(); return true; } }
+  document.getElementById('days').onclick = pick;
+  document.getElementById('sum').onclick = function(ev){
+    if (pick(ev)) document.getElementById('panel').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+
+  // 테마 전환
+  var root = document.documentElement, tbtn = document.getElementById('theme');
+  function isDark(){ var t = root.getAttribute('data-theme'); return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+  function syncBtn(){ tbtn.textContent = isDark() ? '라이트 모드' : '다크 모드'; }
+  try { var saved = localStorage.getItem('tt-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  tbtn.onclick = function(){ var n = isDark() ? 'light' : 'dark'; root.setAttribute('data-theme', n); try { localStorage.setItem('tt-theme', n); } catch (e) {} syncBtn(); };
+  syncBtn();
+
+  // 탭: 시간표 / 돌봄 달력
+  function setTab(t){
+    var cal = t === 'calendar';
+    document.getElementById('ttView').hidden = cal;
+    document.getElementById('calView').hidden = !cal;
+    document.getElementById('tab-tt').setAttribute('aria-selected', String(!cal));
+    document.getElementById('tab-cv').setAttribute('aria-selected', String(cal));
+    try { history.replaceState(null, '', cal ? '#calendar' : location.pathname + location.search); } catch (e) {}
+  }
+  document.getElementById('tab-tt').onclick = function(){ setTab('tt'); };
+  document.getElementById('tab-cv').onclick = function(){ setTab('calendar'); };
+  window.showDay = function(t){
+    for (var a = 0; a < weeks.length; a++) for (var b = 0; b < weeks[a].length; b++) {
+      if (weeks[a][b].getTime() === t) { wi = a; di = b; render(); setTab('tt'); document.querySelector('.week').scrollIntoView({ block: 'start' }); return; }
+    }
+  };
+  if (location.hash === '#calendar') setTab('calendar');
+
+  render();
+})();
+</script>
+<script>
+(function(){
+  var W = window.WINTER;
+  var WD = W.WD, D = W.D, addDays = W.addDays, md = W.md, mins = W.mins, same = W.same, HOLIDAYS = W.HOLIDAYS;
+  var KIDS = [{ id: 'dj', name: '도진', fn: W.dojin }, { id: 'dh', name: '도하', fn: W.doha }];
+  var CARE_FROM = 9 * 60, CARE_MIN = 120;
+  function hm(m){ var h = Math.floor(m / 60), r = m % 60; return h + ':' + (r < 10 ? '0' : '') + r; }
+
+  // 돌봄 필요: 공휴일이 아닌 평일, 09:00부터 첫 일정까지 2시간 이상 비는 날 (winter.html과 같은 기준)
+  function care(kid, x){
+    if (HOLIDAYS[md(x)]) return null;
+    var list = kid.fn(x);
+    var starts = list.filter(function(e){ return !e.off; }).map(function(e){ return mins(e.s); });
+    var first = starts.length ? Math.min.apply(null, starts) : null;
+    if (first !== null && first - CARE_FROM < CARE_MIN) return null;
+    return { until: first };
+  }
+  // 그날 일정 이름 전부 (시간순, 쉬는 수업은 취소선)
+  function names(kid, x){
+    var list = kid.fn(x).slice().sort(function(a, b){ return (a.s ? mins(a.s) : 9999) - (b.s ? mins(b.s) : 9999); });
+    return list.map(function(e){ return e.off ? '<s>' + e.name + '</s>' : e.name; });
+  }
+
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var all = [];
+
+  function monthHtml(y, m){
+    var first = new Date(y, m - 1, 1), last = new Date(y, m, 0);
+    var start = addDays(first, -((first.getDay() + 6) % 7)); // 그 주 월요일
+    var h = '<section class="month"><h2>' + m + '월<span id="m' + m + '"></span></h2><div class="cal">';
+    ['월','화','수','목','금'].forEach(function(w){ h += '<div class="wd">' + w + '</div>'; });
+    var n = 0;
+    for (var x = start; x <= last; x = addDays(x, 1)) {
+      var wd = x.getDay(); if (wd === 0 || wd === 6) continue;
+      var out = x.getMonth() !== m - 1, hol = HOLIDAYS[md(x)];
+      var cs = {}, need = false;
+      if (!out) KIDS.forEach(function(k){ cs[k.id] = care(k, x); if (cs[k.id]) need = true; });
+      if (need) { n++; all.push({ x: x, dj: !!cs.dj, dh: !!cs.dh }); }
+      var body = '';
+      if (!out) {
+        KIDS.forEach(function(k){
+          var c = cs[k.id], ns = names(k, x);
+          var list = ns.length ? ns.join(' · ') : '<i>일정 없음</i>';
+          if (c) body += '<div class="need-k ' + k.id + '">' + k.name + '<span>' + (c.until === null ? '종일 돌봄' : '~' + hm(c.until) + ' 돌봄') + '</span></div>' +
+            '<div class="kl">' + list + '</div>';
+          else body += '<div class="kl ' + k.id + '"><b>' + k.name + '</b>' + list + '</div>';
+        });
+      }
+      h += '<div' + (out ? '' : ' role="button" tabindex="0" data-t="' + x.getTime() + '"') + ' class="cell' + (out ? ' out' : '') + (hol ? ' hol' : '') + (need ? ' need' : '') + (same(x, today) ? ' today-ring' : '') + '">' +
+        '<div class="dt"><b>' + x.getDate() + '</b>' + (hol && !out ? '<small>' + hol + '</small>' : '') + '</div>' + body + '</div>';
+    }
+    h += '</div></section>';
+    return { html: h, n: n };
+  }
+
+  var jan = monthHtml(2027, 1), feb = monthHtml(2027, 2);
+  document.getElementById('months').innerHTML = jan.html + feb.html;
+  document.getElementById('m1').textContent = '돌봄 ' + jan.n + '일';
+  document.getElementById('m2').textContent = '돌봄 ' + feb.n + '일';
+
+  // 요약: 개수 + 연속 구간
+  var both = all.filter(function(d){ return d.dj && d.dh; }).length;
+  var djOnly = all.filter(function(d){ return d.dj && !d.dh; }).length;
+  var dhOnly = all.filter(function(d){ return !d.dj && d.dh; }).length;
+  var groups = [];
+  all.forEach(function(d){
+    var key = (d.dj ? 'dj' : '') + (d.dh ? 'dh' : '');
+    var g = groups[groups.length - 1];
+    var nextWeekday = g ? addDays(g.last, g.last.getDay() === 5 ? 3 : 1) : null;
+    if (g && g.key === key && same(nextWeekday, d.x)) { g.last = d.x; g.n++; }
+    else groups.push({ key: key, first: d.x, last: d.x, n: 1 });
+  });
+  function lbl(x){ return md(x) + '(' + WD[x.getDay()] + ')'; }
+  var sh = '<div class="counts">' +
+    '<div class="count"><span class="num">' + all.length + '</span><span class="lbl">일 돌봄 필요</span></div>' +
+    (both ? '<div class="count"><span class="num">' + both + '</span><span class="lbl">일 <b class="dj">도진</b>·<b class="dh">도하</b> 둘 다</span></div>' : '') +
+    (djOnly ? '<div class="count"><span class="num">' + djOnly + '</span><span class="lbl">일 <b class="dj">도진</b>만</span></div>' : '') +
+    (dhOnly ? '<div class="count"><span class="num">' + dhOnly + '</span><span class="lbl">일 <b class="dh">도하</b>만</span></div>' : '') +
+    '</div><div class="ranges">';
+  groups.forEach(function(g){
+    var who = (g.key.indexOf('dj') >= 0 ? '<span class="pill dj">도진</span>' : '') + (g.key.indexOf('dh') >= 0 ? '<span class="pill dh">도하</span>' : '');
+    var why = g.key === 'dj' ? (g.first < D(1, 11) ? '방학 시작 ~ 영어 특강 전' : '영어 특강 끝난 뒤') :
+              g.key === 'dh' ? '킨더바움 끝난 뒤' : '영어 특강·킨더바움 모두 끝난 뒤';
+    sh += '<div class="range"><span class="when">' + lbl(g.first) + (g.n > 1 ? ' ~ ' + lbl(g.last) : '') + ' · ' + g.n + '일</span>' +
+      '<span class="who">' + who + '</span><span class="why">' + why + '</span></div>';
+  });
+  sh += '</div>';
+  document.getElementById('summary').innerHTML = sh;
+  document.getElementById('careN').textContent = all.length + '일';
+  var months = document.getElementById('months');
+  function go(ev){ var c = ev.target.closest('[data-t]'); if (c && window.showDay) window.showDay(+c.getAttribute('data-t')); }
+  months.onclick = go;
+  months.onkeydown = function(ev){ if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(ev); } };
+
+})();
+</script>
+</body>
+</html>
